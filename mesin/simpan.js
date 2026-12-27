@@ -1,5 +1,5 @@
 // Penyimpanan: di perangkat ini (localStorage), di web (db milik halaman), dan sebagai file unduhan.
-import { naikkan } from './inti.js?v=f0e087b3';
+import { naikkan } from './inti.js?v=37b2fbbf';
 const KUNCI = 'jadwal-smanesa-1', DOK = 'jadwal/aktif', POTONG = 180000;
 
 const b64 = b => { let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768)); return btoa(s); };

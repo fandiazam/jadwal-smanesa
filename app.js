@@ -1,17 +1,17 @@
 // Halaman jadwal: alamat tiap tampilan, ketukan, dan pemuatan data. Isi tiap menu ada di folder ui.
-import * as I from './mesin/inti.js?v=f0e087b3';
-import { sumber } from './mesin/sumber.js?v=f0e087b3';
-import { buka, simpanLokal, muatLokal, hapusLokal, sambungWeb } from './mesin/simpan.js?v=f0e087b3';
-import { repo, sambungGithub, lupakanKunci } from './mesin/github.js?v=f0e087b3';
-import { $, $$, e, ik, K, U, P, sempit, hariIni, pakai, kabar, beri, hilang, urungkan } from './ui/dasar.js?v=f0e087b3';
-import { kepalaCari, gambarCari, daftarCari } from './ui/cari.js?v=f0e087b3';
-import * as J from './ui/jadual.js?v=f0e087b3';
-import * as S from './ui/susun.js?v=f0e087b3';
-import * as G from './ui/guru.js?v=f0e087b3';
-import * as M from './ui/semester.js?v=f0e087b3';
-import * as A from './ui/aturan.js?v=f0e087b3';
-import * as O from './ui/github.js?v=f0e087b3';
-import { unduh, pakaiBuku } from './ui/unduh.js?v=f0e087b3';
+import * as I from './mesin/inti.js?v=37b2fbbf';
+import { sumber } from './mesin/sumber.js?v=37b2fbbf';
+import { buka, simpanLokal, muatLokal, hapusLokal, sambungWeb } from './mesin/simpan.js?v=37b2fbbf';
+import { repo, sambungGithub, lupakanKunci } from './mesin/github.js?v=37b2fbbf';
+import { $, $$, e, ik, K, U, P, sempit, hariIni, pakai, kabar, beri, hilang, urungkan } from './ui/dasar.js?v=37b2fbbf';
+import { kepalaCari, gambarCari, daftarCari } from './ui/cari.js?v=37b2fbbf';
+import * as J from './ui/jadual.js?v=37b2fbbf';
+import * as S from './ui/susun.js?v=37b2fbbf';
+import * as G from './ui/guru.js?v=37b2fbbf';
+import * as M from './ui/semester.js?v=37b2fbbf';
+import * as A from './ui/aturan.js?v=37b2fbbf';
+import * as O from './ui/github.js?v=37b2fbbf';
+import { unduh, pakaiBuku } from './ui/unduh.js?v=37b2fbbf';
 
 // ---------- alamat: #jadual, #susun, #guru, #kelas-x-b, #guru-45; selain itu halaman utama Cari ----------
 const TAB = { cari: [kepalaCari, gambarCari], jadual: [J.kepalaJadual, J.gambarJadual], susun: [S.kepalaSusun, S.gambarSusun], guru: [G.kepalaGuru, G.gambarGuru] };

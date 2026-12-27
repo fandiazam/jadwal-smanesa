@@ -1,5 +1,5 @@
 // Pita tenun: jadwal seminggu digambar seperti kain. Satu baris = satu kelas, satu helai = satu pelajaran.
-import { HARI, hariIni } from './dasar.js?v=f0e087b3';
+import { HARI, hariIni } from './dasar.js?v=37b2fbbf';
 
 const catat = new WeakMap(), kotak = (c, ...a) => c.roundRect ? c.roundRect(...a) : c.rect(...a.slice(0, 4));
 

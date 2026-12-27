@@ -1,10 +1,10 @@
 // Unduhan Excel: tulis data ke buku kerja, baca ulang untuk memastikan isinya sama, lalu simpan.
-import * as I from '../mesin/inti.js?v=f0e087b3';
-import * as B from '../mesin/buku.js?v=f0e087b3';
-import { Xls } from '../mesin/xls.js?v=f0e087b3';
-import { sumber } from '../mesin/sumber.js?v=f0e087b3';
-import { zip, unduhLangsung, byteXls, simpanLokal } from '../mesin/simpan.js?v=f0e087b3';
-import { $, K, P, beri } from './dasar.js?v=f0e087b3';
+import * as I from '../mesin/inti.js?v=37b2fbbf';
+import * as B from '../mesin/buku.js?v=37b2fbbf';
+import { Xls } from '../mesin/xls.js?v=37b2fbbf';
+import { sumber } from '../mesin/sumber.js?v=37b2fbbf';
+import { zip, unduhLangsung, byteXls, simpanLokal } from '../mesin/simpan.js?v=37b2fbbf';
+import { $, K, P, beri } from './dasar.js?v=37b2fbbf';
 
 export const namaFile = p => ['JADWAL_SEM', p.semester.toUpperCase(), (p.tahun.match(/\d{4}/g) || []).map(x => x.slice(2)).join('-'), 'jadual'].filter(Boolean).join('_') + '.xls';
 const urut = L => L.map(b => b.join('|')).sort().join();

@@ -1,15 +1,15 @@
 // Menu Susun: langkah memeriksa data, lalu menjalankan penyusun dan memakai hasilnya.
-import * as I from '../mesin/inti.js?v=f0e087b3';
-import * as B from '../mesin/buku.js?v=f0e087b3';
-import { Xls } from '../mesin/xls.js?v=f0e087b3';
-import { byteXls } from '../mesin/simpan.js?v=f0e087b3';
-import { susunTim, siapkanMesin } from '../mesin/tim.js?v=f0e087b3';
-import { $, e, ik, ribu, K, U, P, HARI, TK, dua, hari, pendek, jamGuru, kosong, teksSemester, pakai, tandai, ubah, simpanUrung, beri } from './dasar.js?v=f0e087b3';
-import { pita } from './pita.js?v=f0e087b3';
-import { ketAturan, EMPAT } from './aturan.js?v=f0e087b3';
-import { cekTanggal } from './semester.js?v=f0e087b3';
-import { kotakGithub } from './github.js?v=f0e087b3';
-import { perluBuku } from './unduh.js?v=f0e087b3';
+import * as I from '../mesin/inti.js?v=37b2fbbf';
+import * as B from '../mesin/buku.js?v=37b2fbbf';
+import { Xls } from '../mesin/xls.js?v=37b2fbbf';
+import { byteXls } from '../mesin/simpan.js?v=37b2fbbf';
+import { susunTim, siapkanMesin } from '../mesin/tim.js?v=37b2fbbf';
+import { $, e, ik, ribu, K, U, P, HARI, TK, dua, hari, pendek, jamGuru, kosong, teksSemester, pakai, tandai, ubah, simpanUrung, beri } from './dasar.js?v=37b2fbbf';
+import { pita } from './pita.js?v=37b2fbbf';
+import { ketAturan, EMPAT } from './aturan.js?v=37b2fbbf';
+import { cekTanggal } from './semester.js?v=37b2fbbf';
+import { kotakGithub } from './github.js?v=37b2fbbf';
+import { perluBuku } from './unduh.js?v=37b2fbbf';
 
 const nama = t => `${dua(t)} ${pendek(t)}`, depan = s => s.split(',')[0], keGuru = (t, teks) => t ? `<button data-ubahguru="${e(t)}">${e(teks)}</button>` : e(teks), namaM = m => I.MAPEL[m] || m;
 const pilihan = (atribut, kini, isi, label) => `<select ${atribut}${label ? ` aria-label="${e(label)}"` : ''}>${isi.map(([v, s]) => `<option value="${e(v)}"${String(v) === String(kini) ? ' selected' : ''}>${e(s)}</option>`).join('')}</select>`;

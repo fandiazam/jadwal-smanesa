@@ -1,7 +1,7 @@
 // Menu Cari: halaman utama (kotak cari, pita, papan kelas, daftar guru) dan jadwal seminggu satu guru atau satu kelas.
-import * as I from '../mesin/inti.js?v=f0e087b3';
-import { $, e, ik, U, P, HARI, TK, dua, hari, hariIni, pendek, sapaan, fam, famGuru, mapelDi, namaMapel, kelasTk, lebarTk, cocokGuru } from './dasar.js?v=f0e087b3';
-import { pita } from './pita.js?v=f0e087b3';
+import * as I from '../mesin/inti.js?v=37b2fbbf';
+import { $, e, ik, U, P, HARI, TK, dua, hari, hariIni, pendek, sapaan, fam, famGuru, mapelDi, namaMapel, kelasTk, lebarTk, cocokGuru } from './dasar.js?v=37b2fbbf';
+import { pita } from './pita.js?v=37b2fbbf';
 
 const rangkum = L => { const h = []; for (const j of [...L].sort((a, b) => a - b)) { const x = h[h.length - 1]; if (x && x[1] === j - 1) x[1] = j; else h.push([j, j]); } return h.map(([a, b]) => a === b ? a : `${a}–${b}`).join(', '); };
 const kapan = o => Object.entries(o).map(([d, L]) => `${HARI[d]} ${rangkum(L)}`).join(', ');

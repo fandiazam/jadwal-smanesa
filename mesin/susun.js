@@ -1,7 +1,7 @@
 // Penyusun jadwal: menerjemahkan aturan menjadi model, menyusun dari nol, dan memperbaiki sedikit demi sedikit.
-import { batas, pola, minHari, bolehMulai, rangkaian } from './inti.js?v=f0e087b3';
-import { Model, BANYAK } from './cp.js?v=f0e087b3';
-import { rapikanBeban } from './beban.js?v=f0e087b3';
+import { batas, pola, minHari, bolehMulai, rangkaian } from './inti.js?v=37b2fbbf';
+import { Model, BANYAK } from './cp.js?v=37b2fbbf';
+import { rapikanBeban } from './beban.js?v=37b2fbbf';
 
 const BOBOT = { kurang: 1000, min: 30, c: 6, s: 4, ubah: 1, geser: 3 };
 
