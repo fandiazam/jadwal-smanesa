@@ -1,6 +1,6 @@
 // Keadaan bersama dan pembantu kecil untuk semua menu.
-import * as I from '../mesin/inti.js';
-import { simpanLokal } from '../mesin/simpan.js';
+import * as I from '../mesin/inti.js?v=f0e087b3';
+import { simpanLokal } from '../mesin/simpan.js?v=f0e087b3';
 
 export const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 /** Teks aman untuk HTML; rentang seperti 1–4 tidak terpotong di ujung baris. */

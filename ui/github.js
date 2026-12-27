@@ -1,5 +1,5 @@
 // Versi GitHub Pages: menyimpan perubahan supaya dilihat semua orang. Yang menyimpan cukup tahu kata sandinya; kata sandi itu dibuat pemilik repo.
-import { $, e, ik, K, beri } from './dasar.js';
+import { $, e, ik, K, beri } from './dasar.js?v=f0e087b3';
 
 const pala = judul => `<div class="pala dua"><h2 id="dlg-judul">${judul}</h2><button class="tutup" type="button" data-aksi="tutup-dlg" aria-label="Tutup">${ik('tutup')}</button></div>`, soal = s => `<p class="soal buruk" role="alert"${s ? '' : ' hidden'}>${e(s)}</p>`;
 function lembar(id, isi) { $('#dlg').innerHTML = `<form method="dialog" id="${id}">${isi}</form>`; const D = $('#dlg'); if (!D.open) D.showModal(); D.scrollTop = 0; }

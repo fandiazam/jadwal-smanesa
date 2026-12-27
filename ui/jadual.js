@@ -1,7 +1,7 @@
 // Menu Jadual: tabel 30 kelas seperti sheet jadual, pencarian kode guru, hasil pemeriksaan, dan tukar jam.
-import * as I from '../mesin/inti.js';
-import { $, $$, e, ik, ribu, K, U, P, HARI, TK, dua, hari, sempit, tinggiBar, pendek, fam, famGuru, mapelDi, namaMapel, jamGuru, cocokGuru, kosong, ubah, beri } from './dasar.js';
-import { perluBuku } from './unduh.js';
+import * as I from '../mesin/inti.js?v=f0e087b3';
+import { $, $$, e, ik, ribu, K, U, P, HARI, TK, dua, hari, sempit, tinggiBar, pendek, fam, famGuru, mapelDi, namaMapel, jamGuru, cocokGuru, kosong, ubah, beri } from './dasar.js?v=f0e087b3';
+import { perluBuku } from './unduh.js?v=f0e087b3';
 
 export function kepalaJadual() {
   const c = K.cek, n = c.salah;

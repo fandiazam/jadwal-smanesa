@@ -1,5 +1,5 @@
 // Buku kerja Excel: membaca JAM, jadual, piket, dan judul; menulis kembali semua yang diubah di web.
-import { HARI, SEKOLAH, PIKET_MAKS, kode, tingkat, rapi, orang, tebakSemester } from './inti.js';
+import { HARI, SEKOLAH, PIKET_MAKS, kode, tingkat, rapi, orang, tebakSemester } from './inti.js?v=f0e087b3';
 
 /** Letak grid di sheet jadual: baris tiap jam, kolom tiap kelas, dan istirahat. */
 export function letakJadual(x) {

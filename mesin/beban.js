@@ -1,6 +1,6 @@
 // Perapian beban seminggu: menukar pelajaran antarhari di dalam satu kelas (simulated annealing).
 // Jumlah jam tiap kelas per hari tidak pernah berubah; yang diperbaiki beban harian guru, hari cadangan, dan pecahan jam.
-import { acak, biaya } from './susun.js';
+import { acak, biaya } from './susun.js?v=f0e087b3';
 
 const BOBOT = { c: 6, s: 4 };
 

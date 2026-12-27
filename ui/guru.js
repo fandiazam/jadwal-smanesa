@@ -1,8 +1,8 @@
 // Menu Guru: daftar kode, dan lembar ubah untuk nama, mapel, jam per kelas, hari, dan pergantian guru.
-import * as I from '../mesin/inti.js';
-import { $, $$, e, ik, ribu, K, U, P, HARI, TK, dua, pendek, fam, jamGuru, kodeKosong, cocokGuru, namaMapel, kelasTk, lebarTk, ubah, beri } from './dasar.js';
-import { bukuGuru } from './cari.js';
-import { ketAturan, formWaktu, aturWaktu, takMuat } from './aturan.js';
+import * as I from '../mesin/inti.js?v=f0e087b3';
+import { $, $$, e, ik, ribu, K, U, P, HARI, TK, dua, pendek, fam, jamGuru, kodeKosong, cocokGuru, namaMapel, kelasTk, lebarTk, ubah, beri } from './dasar.js?v=f0e087b3';
+import { bukuGuru } from './cari.js?v=f0e087b3';
+import { ketAturan, formWaktu, aturWaktu, takMuat } from './aturan.js?v=f0e087b3';
 
 export function kepalaGuru() {
   const p = P(), n = Object.keys(p.guru).filter(jamGuru).length;

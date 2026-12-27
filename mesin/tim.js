@@ -1,5 +1,5 @@
 // Mengatur beberapa pekerja: hasil terbaik dari satu pekerja dibagikan ke yang lain.
-import { sumber } from './sumber.js';
+import { sumber } from './sumber.js?v=f0e087b3';
 
 let modul = null;
 export async function siapkanMesin() { return modul ??= sumber.wasm().then(b => WebAssembly.compile(b)).catch(g => { modul = null; throw g; }); }

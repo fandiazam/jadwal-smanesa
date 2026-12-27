@@ -6,5 +6,5 @@ export const sumber = globalThis.SUMBER || {
   wasm: () => ambil('mesin/cpsat.wasm', 'arrayBuffer'),
   jadwal: () => ambil('data/jadwal.json', 'json', github),
   buku: async () => { const { isi } = await ambil('data/buku.json', 'json'); return Uint8Array.from(atob(isi), c => c.charCodeAt(0)); },
-  pekerja: async () => new Worker(alamat('mesin/pekerja.js'), { type: 'module' }),
+  pekerja: async () => new Worker(alamat('mesin/pekerja.js?v=f0e087b3'), { type: 'module' }),
 };

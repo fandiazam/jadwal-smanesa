@@ -1,6 +1,6 @@
 // Aturan pribadi: isian hari, jam tiap hari, batas sehari, dan pecahan jam. Dipakai di lembar guru dan di lembar "Aturan pribadi".
-import * as I from '../mesin/inti.js';
-import { $, e, ik, ribu, K, P, HARI, dua, pendek, jamGuru, namaMapel, kosong, ubah, beri } from './dasar.js';
+import * as I from '../mesin/inti.js?v=f0e087b3';
+import { $, e, ik, ribu, K, P, HARI, dua, pendek, jamGuru, namaMapel, kosong, ubah, beri } from './dasar.js?v=f0e087b3';
 
 const pilih = (w, kini, isi, label) => `<select class="pilih" data-w="${w}" aria-label="${e(label)}">${isi.map(([v, s]) => `<option value="${v}"${String(v) === String(kini) ? ' selected' : ''}>${e(s)}</option>`).join('')}</select>`;
 const sampai = n => Array.from({ length: n }, (_, i) => [i + 1, i + 1]);

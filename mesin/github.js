@@ -2,7 +2,7 @@
 // Yang boleh menulis hanya pemegang kunci (token) GitHub pemilik repo. Supaya orang lain tidak perlu akun GitHub, kunci itu disimpan
 // di data/kunci.json dalam keadaan tersandi (AES-GCM, PBKDF2) dan hanya terbuka dengan kata sandi dari pemiliknya.
 // File Excel-nya tidak pernah diunggah, karena repo ini bisa dibuka siapa saja sedangkan isinya memuat NIP dan sheet lain.
-import { kemas } from './simpan.js';
+import { kemas } from './simpan.js?v=f0e087b3';
 const KUNCI = 'jadwal-smanesa-github', JEDA = 180000, TAYANG = 15 * 60000, PUTARAN = 1000000;
 
 const b64 = b => { let t = ''; for (let i = 0; i < b.length; i += 32768) t += String.fromCharCode(...b.subarray(i, i + 32768)); return btoa(t); }, dari64 = s => Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0));

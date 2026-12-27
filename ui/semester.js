@@ -1,6 +1,6 @@
 // Lembar semester: Ganjil/Genap, tahun pelajaran, dan tanggal mulai. Tampil di kepala halaman dan ditulis ke judul Excel.
-import * as I from '../mesin/inti.js';
-import { $, $$, e, ik, P, ubah, beri, teksSemester } from './dasar.js';
+import * as I from '../mesin/inti.js?v=f0e087b3';
+import { $, $$, e, ik, P, ubah, beri, teksSemester } from './dasar.js?v=f0e087b3';
 
 const keTanggal = s => { const m = /^(\d{1,2})\s+([a-z]+)\s+(\d{4})$/i.exec(I.rapi(s || '')), b = m ? I.BULAN.findIndex(x => x.toLowerCase() === m[2].toLowerCase()) : -1; return b < 0 ? '' : `${m[3]}-${String(b + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`; };
 const keTeks = s => { const [y, b, h] = (s || '').split('-').map(Number); return y && b && h ? `${h} ${I.BULAN[b - 1]} ${y}` : ''; };

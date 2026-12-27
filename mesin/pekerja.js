@@ -1,7 +1,7 @@
 // Pekerja latar: menjalankan penyusun supaya halaman tetap lancar. Beberapa pekerja berjalan bersamaan dengan benih berbeda.
-import buat from './cpsat.js';
-import { pemecah } from './cp.js';
-import { siapkan, dariGrid, keGrid, bagiBeban, rapikan, perbaiki, biaya } from './susun.js';
+import buat from './cpsat.js?v=f0e087b3';
+import { pemecah } from './cp.js?v=f0e087b3';
+import { siapkan, dariGrid, keGrid, bagiBeban, rapikan, perbaiki, biaya } from './susun.js?v=f0e087b3';
 
 let terbaik = null, P = null;
 const kirim = (t, isi) => postMessage({ t, ...isi });
