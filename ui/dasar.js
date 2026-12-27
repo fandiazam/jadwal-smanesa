@@ -65,7 +65,7 @@ export function hilang() { const t = $('#toast'); try { t.hidePopover(); } catch
 export function kabar() {
   let teks = '', aksi = ''; const tb = (a, s) => `<button class="tb" data-aksi="${a}">${s}</button>`, taut = (a, s) => `<button class="taut" data-aksi="${a}">${s}</button>`;
   if (K.webBaru) { teks = 'Ada jadwal yang lebih baru di web, sedangkan di perangkat ini ada perubahan yang belum disimpan.'; aksi = tb('muat-web', 'Pakai yang di web') + taut('abaikan-web', 'Tetap yang ini'); }
-  else if (K.kotor && K.web?.github) { teks = 'Perubahan hanya tersimpan di perangkat ini. Orang lain masih melihat jadwal lama.'; aksi = tb(K.web.boleh ? 'simpan-web' : 'kunci-github', 'Simpan ke GitHub') + taut('buang', 'Buang perubahan'); }
+  else if (K.kotor && K.web?.github) { teks = 'Perubahan hanya tersimpan di perangkat ini. Orang lain masih melihat jadwal lama.'; aksi = tb(K.web.boleh ? 'simpan-web' : 'tanya-sandi', 'Simpan untuk semua') + taut('buang', 'Buang perubahan'); }
   else if (K.kotor && K.web?.boleh) { teks = 'Perubahan belum disimpan ke web. Orang lain masih melihat jadwal lama.'; aksi = tb('simpan-web', 'Simpan ke web') + taut('buang', 'Buang perubahan'); }
   else if (K.kotor) { teks = 'Perubahan hanya tersimpan di perangkat ini.'; aksi = taut('buang', 'Buang semua perubahan'); }
   const el = $('#kabar'), dulu = el.offsetHeight, y = scrollY; el.hidden = !teks; if ($('#kabar-teks').textContent !== teks) $('#kabar-teks').textContent = teks; $('#kabar-aksi').innerHTML = aksi;

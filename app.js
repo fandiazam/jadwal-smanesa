@@ -52,12 +52,12 @@ const AKSI = {
   alihkan() { G.alihkan(); segarkan(); },
   async 'simpan-web'(b) {
     if (b) { b.disabled = true; b.textContent = 'Menyimpan…'; }
-    try { K.versiWeb = await K.web.simpan(K.D, K.versiWeb); K.kotor = false; simpanLokal(K.D, K.versiWeb, false); beri(K.web.github ? 'Tersimpan ke GitHub. Orang lain melihatnya dalam 1–2 menit.' : 'Tersimpan. Yang membuka halaman ini sekarang melihat jadwal terbaru.', 9000); }
-    catch (g) { if (g?.kunci) O.bukaKunci(g.message); else beri(`Belum tersimpan. ${g?.message || g?.code || g}`, 10000); }
+    try { K.versiWeb = await K.web.simpan(K.D, K.versiWeb); K.kotor = false; simpanLokal(K.D, K.versiWeb, false); beri(K.web.github ? 'Tersimpan. Orang lain melihatnya dalam 1–2 menit.' : 'Tersimpan. Yang membuka halaman ini sekarang melihat jadwal terbaru.', 9000); }
+    catch (g) { if (g?.sandi) O.tanyaSandi(g.message); else beri(`Belum tersimpan. ${g?.message || g?.code || g}`, 10000); }
     kabar(); if (U.rute === 'susun' && !U.tim) S.gambarSusun();
   },
-  'kunci-github': () => O.bukaKunci(),
-  'lupa-github'() { lupakanKunci(); beri('Kunci GitHub di perangkat ini sudah dihapus.'); kabar(); S.gambarSusun(); },
+  'tanya-sandi': () => O.tanyaSandi(), 'atur-sandi': () => O.aturSandi(), 'salin-sandi': b => O.salinSandi(b),
+  'lupa-github'() { lupakanKunci(); beri('Perangkat ini harus memasukkan kata sandi lagi untuk menyimpan.'); kabar(); S.gambarSusun(); },
   buang() {
     $('#dlg').innerHTML = `<form method="dialog" id="f-buang"><div class="pala dua"><h2 id="dlg-judul">Buang semua perubahan?</h2><button class="tutup" type="button" data-aksi="tutup-dlg" aria-label="Tutup">${ik('tutup')}</button></div><p>${K.web?.isi ? 'Jadwal di perangkat ini diganti dengan yang tersimpan di web.' : 'Jadwal di perangkat ini kembali ke jadwal awal.'} Perubahan yang belum disimpan atau diunduh akan hilang.</p><div class="kaki"><button class="tb polos" type="button" data-aksi="tutup-dlg">Batal</button><button class="tb" type="submit">Buang perubahan</button></div></form>`; $('#dlg').showModal();
   },
@@ -107,7 +107,7 @@ $('#file-buku').addEventListener('change', async ev => { const f = ev.target.fil
 $('#tujuan').addEventListener('change', ev => { U.mode = ev.target.value; U.hasil = U.tim ? U.hasil : null; S.gambarSusun(); });
 $('#langkah').addEventListener('change', ev => { const s = ev.target.dataset, kunci = Object.entries(s)[0]; S.isiSusun(ev.target); if (kunci) fokusUlang(`#langkah [data-${kunci[0]}="${kunci[1]}"]`); });
 for (const n of ['input', 'change']) $('#dlg').addEventListener(n, ev => { const f = ev.target.form?.id, teks = /^(text|search)$/.test(ev.target.type); if (teks !== (n === 'input')) return; if (f === 'f-guru') G.isiGuru(ev.target); else if (f === 'f-semester') M.isiSemester(ev.target); else if (f === 'f-aturan') A.isiAturan(ev.target); });
-$('#dlg').addEventListener('submit', ev => { ev.preventDefault(); const f = ev.target.id; if (f === 'f-guru') { if (G.simpanGuru()) segarkan(); } else if (f === 'f-semester') { M.simpanSemester(); segarkan(); } else if (f === 'f-aturan') { if (A.simpanAturan()) segarkan(); } else if (f === 'f-buang') buangSemua(); else if (f === 'f-github' && O.pasang()) { if (K.kotor) AKSI['simpan-web'](); else { beri('Tersambung. Perubahan berikutnya bisa disimpan ke GitHub.'); segarkan(); } } });
+$('#dlg').addEventListener('submit', ev => { ev.preventDefault(); const f = ev.target.id; if (f === 'f-guru') { if (G.simpanGuru()) segarkan(); } else if (f === 'f-semester') { M.simpanSemester(); segarkan(); } else if (f === 'f-aturan') { if (A.simpanAturan()) segarkan(); } else if (f === 'f-buang') buangSemua(); else if (['f-sandi', 'f-kunci', 'f-jadi'].includes(f)) O.kirim(ev.target).then(jadi => { kabar(); if (jadi && K.kotor) AKSI['simpan-web'](); else if (jadi) { beri('Kata sandinya benar. Perangkat ini sekarang bisa menyimpan.'); segarkan(); } else if (U.rute === 'susun' && !U.tim) S.gambarSusun(); }); });
 $('#dlg').addEventListener('click', ev => { if (ev.target === ev.currentTarget) { const r = ev.currentTarget.getBoundingClientRect(); if (ev.clientY < r.top || ev.clientY > r.bottom || ev.clientX < r.left || ev.clientX > r.right) ev.currentTarget.close(); } });
 document.addEventListener('touchmove', ev => { const x = document.activeElement; if (x?.type === 'search' && !ev.target.closest('.kolom-cari')) x.blur(); }, { passive: true });      // menggulir setelah mencari menutup papan ketik
 document.addEventListener('keydown', ev => {
