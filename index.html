@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jadwal Pelajaran SMAN 1 Trenggalek</title>
+<meta name="description" content="Jadwal pelajaran SMA Negeri 1 Trenggalek: cari jadwal guru dan kelas.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a4454">
+<meta property="og:title" content="Jadwal Pelajaran SMAN 1 Trenggalek">
+<meta property="og:description" content="Cari jadwal guru dan kelas.">
+<meta name="github" content="fandiazam/jadwal-smanesa@gh-pages">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cari" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-balik" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+  <symbol id="i-maju" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+  <symbol id="i-ubah" viewBox="0 0 24 24"><path d="m5 19 1-4.2L15.7 5.1a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L9.2 18 5 19Z"/></symbol>
+  <symbol id="i-unduh" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/></symbol>
+  <symbol id="i-buka" viewBox="0 0 24 24"><path d="M12 20V9M7.5 13 12 8.5 16.5 13M5 4h14"/></symbol>
+  <symbol id="i-beres" viewBox="0 0 24 24"><path d="M5 12.8 9.8 17.5 19 7"/></symbol>
+  <symbol id="i-awas" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M12 7.8v4.8M12 16.1v.1"/></symbol>
+  <symbol id="i-tambah" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+  <symbol id="i-tutup" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+</svg>
+
+<header id="bar">
+  <div class="wadah atas">
+    <div class="merek"><svg viewBox="0 0 30 30" aria-hidden="true"><path fill="#ff8aa3" d="M0 5h30v7H0z"/><path fill="#8fd071" d="M0 18h30v7H0z"/><path fill="#f5b52e" d="M5 0h7v3.6H5zM5 13.4h7V30H5z"/><path fill="#cdb6ff" d="M18 0h7v16.6h-7zM18 26.4h7V30h-7z"/></svg><span id="sekolah">SMA Negeri 1 Trenggalek</span></div>
+    <nav id="menu" role="tablist" aria-label="Menu">
+      <button role="tab" id="t-cari" aria-controls="hal-cari" data-tab="cari" aria-selected="true"><span>Cari</span></button>
+      <button role="tab" id="t-jadual" aria-controls="hal-jadual" data-tab="jadual" aria-selected="false"><span>Jadual</span><i id="lencana" hidden></i></button>
+      <button role="tab" id="t-susun" aria-controls="hal-susun" data-tab="susun" aria-selected="false"><span>Susun</span></button>
+      <button role="tab" id="t-guru" aria-controls="hal-guru" data-tab="guru" aria-selected="false"><span>Guru</span></button>
+    </nav>
+    <button id="b-semester" data-aksi="semester" aria-label="Ubah semester"><span id="semester">Semester</span><svg class="ik" aria-hidden="true"><use href="#i-ubah"/></svg></button>
+  </div>
+</header>
+<div id="kepala">
+  <div id="kabar" hidden><div class="wadah"><span id="kabar-teks" role="status"></span><span id="kabar-aksi" class="deret"></span></div></div>
+  <div class="wadah judul" id="judul" hidden></div>
+</div>
+
+<main class="wadah">
+  <section id="hal-cari" role="tabpanel" aria-labelledby="t-cari">
+    <div class="muka" id="muka">
+      <div><h1>Jadwal Pelajaran</h1><div class="kolom-cari"><svg class="ik" aria-hidden="true"><use href="#i-cari"/></svg><label for="q" class="kabur">Cari guru atau kelas</label><input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Guru, mapel, atau kelas"></div></div>
+      <canvas class="pita" id="pita" role="img" aria-label="Pita warna: jadwal seminggu semua kelas"></canvas>
+    </div>
+    <div id="isi-cari"></div>
+  </section>
+  <section id="hal-jadual" role="tabpanel" aria-labelledby="t-jadual" hidden>
+    <div id="cek-kotak" hidden><ul class="cek" id="cek"></ul></div>
+    <div class="alat">
+      <div class="kolom-cari"><svg class="ik" aria-hidden="true"><use href="#i-cari"/></svg><label for="qk" class="kabur">Cari kode guru di jadual</label><input id="qk" type="search" autocomplete="off" enterkeyhint="search" placeholder="Kode atau nama guru"><div class="usul" id="usul" role="group" aria-label="Guru yang cocok" hidden></div></div>
+      <div class="pil" id="p-hari" role="group" aria-label="Hari"></div><div class="pil" id="p-tk" role="group" aria-label="Tingkat"></div><div class="jejak" id="jejak" hidden></div>
+    </div>
+    <div id="temuan" aria-live="polite"></div>
+    <div id="bungkus" tabindex="0" role="region" aria-label="Tabel jadual"></div>
+    <div id="panel" hidden></div>
+  </section>
+  <section id="hal-susun" role="tabpanel" aria-labelledby="t-susun" hidden>
+    <div class="susunan">
+      <div class="tujuan" id="tujuan" role="radiogroup" aria-label="Tujuan">
+        <label><input type="radio" name="mode" value="ubah" id="m-ubah"><b>Perbaiki jadwal yang ada</b><span>Ada guru, piket, atau jam yang berubah. Yang digeser sesedikit mungkin.</span></label>
+        <label><input type="radio" name="mode" value="nol" id="m-nol"><b>Mulai dari jadual kosong</b><span>Semester baru. Semua pelajaran ditempatkan dari awal menurut aturan.</span></label>
+      </div>
+      <div id="langkah"></div>
+      <div class="kanan"><div class="jalan" id="jalan"></div><div id="ambil" hidden></div></div>
+    </div>
+    <input type="file" id="file" accept=".xls,application/vnd.ms-excel" hidden><input type="file" id="file-buku" accept=".xls,application/vnd.ms-excel" hidden>
+  </section>
+  <section id="hal-guru" role="tabpanel" aria-labelledby="t-guru" hidden>
+    <div class="bilah"><div class="kolom-cari"><svg class="ik" aria-hidden="true"><use href="#i-cari"/></svg><label for="qa" class="kabur">Cari guru</label><input id="qa" type="search" autocomplete="off" placeholder="Nama, kode, atau mapel"></div><button class="tb garis" data-aksi="aturan-baru"><svg class="ik" aria-hidden="true"><use href="#i-tambah"/></svg>Tambah aturan pribadi</button></div>
+    <div id="isi-guru"></div>
+  </section>
+</main>
+
+<footer><div class="wadah"><p>© 2026 Developer: Fandi Azam Wiranata (SMANESA'18) | <a href="mailto:fandi.z.w@gmail.com">fandi.z.w@gmail.com</a></p><small>Mesin penyusun: Google OR-Tools (lisensi Apache 2.0).</small></div></footer>
+<dialog id="dlg" aria-labelledby="dlg-judul"></dialog>
+<div id="toast" role="status" popover="manual" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
